@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Ortho Planning</title>
 <meta name="claude:search" content="A phone-friendly tool for measuring lower-limb radiographs: calibrate an image, place points, get mechanical axis deviation, joint angles, CORA and osteotomy simulation, leg-length prediction, and free drawing with dots, lines, angles, circles, areas and a ruler, with PDF reports. Works like a small PACS or orthopedic planning app.">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ortho Planning"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no"><meta name="robots" content="noindex">
+<div id="ld" style="position:fixed;inset:0;z-index:999;background:#0b63e5;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 24px -apple-system,sans-serif">Ortho Planning<span style="font-size:16px;font-weight:400;margin-top:10px">Loading…</span></div>
 <style>
 :root{--bg:#fff;--fg:#14151a;--pn:#f0f1f5;--bd:#c6c8d2;--ac:#0b63e5;--ok:#0a7d33;--bad:#b35a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--fg:#ececf1;--pn:#1c1e25;--bd:#3b3e49;--ac:#6aa8ff;--ok:#5fe08a;--bad:#ffb454}}
@@ -158,10 +163,6 @@ button:disabled,#wtool button:disabled,#pend button:disabled,.arst button:disabl
 .lc{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 14px}.lc h4{margin:0 0 6px;font-size:17px}.lc input,.lc select{box-sizing:border-box;min-height:46px;border-radius:12px;font-size:17px;padding:4px 12px;width:100%;min-width:0}.lc label{display:block;font-size:14px}.lc label input,.lc label select{margin-top:4px}.lg2,.lgr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lgr{margin-top:10px}.lw{margin-top:12px}.ln{display:flex;align-items:center;gap:8px;margin-top:4px}.ln input{margin-top:0!important;flex:1 1 60px;max-width:130px}.lside{border:1px solid var(--bd);border-radius:14px;padding:12px;background:var(--pn)}.lside>b{display:block;margin-bottom:6px;font-size:16px}.lside label+label{margin-top:10px}.lsum{margin-top:10px;font-size:15px}.lfill{grid-column:1/-1;min-height:44px;border-radius:14px}#pmQ{margin:10px 0 0}#pmQ button{border-radius:14px;min-height:44px}.lres{border:2px solid var(--ac)}.lt{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0}.lt th,.lt td{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}.lt th:first-child{text-align:left}.lt tr:first-child th{font-weight:700}.lbig{font-size:26px;font-weight:700;margin:2px 0}.lrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}#ll>div{margin:6px 0}#lClr{min-height:44px;border-radius:14px}
 #noI{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:60px;padding:0 28px;border-radius:18px;font-size:18px;font-weight:600;background:var(--ac);color:#fff;border:0;z-index:3}#noI[hidden]{display:none}#osP .lb{display:block;margin:10px 0 4px;opacity:.8}#osP .osg button.on{border:2px solid var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg))}#osP .osg button:active{background:var(--ac);color:#fff}#osGo{position:sticky;bottom:0;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:16px;background:var(--ac);color:#fff;font-size:17px;font-weight:600;white-space:normal;box-shadow:0 -10px 16px 6px var(--bg)}
 </style>
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ortho Planning"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="format-detection" content="telephone=no"><meta name="robots" content="noindex">
 <style>html{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}button,.b,#modes,.hb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,select,textarea{font-size:16px!important}
 #iosT{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:#14151a;color:#fff;border-radius:16px;padding:14px;font:15px/1.4 -apple-system,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)}#iosT button{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;font-size:16px;font-weight:600;background:#0b63e5;color:#fff}#iosT button.q{background:#33363f}</style>
 <script>
@@ -178,7 +179,8 @@ const send=async F=>{const L=F.map(f=>new File([f.b],f.n,{type:f.b.type||'applic
 window.orthoNative={save:send,share:send};
 document.addEventListener('gesturestart',e=>e.preventDefault());
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&/^https:|^http:\/\/127/.test(location.href))addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),800));
+addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('ld');if(l)l.remove()});
 addEventListener('load',()=>{const own=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(ios&&!own)bar('To install: tap the Share button in Safari, then "Add to Home Screen". Then open Ortho Planning from its icon. Cases saved here in Safari do not move to the icon.',[['OK',()=>{},1]])});
 })();
